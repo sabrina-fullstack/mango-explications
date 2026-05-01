@@ -1,0 +1,152 @@
+<!--
+=====================================================================
+FICHIER : about.html
+C'est la deuxième page du site.
+Elle contient des informations sur le site et le développeur.
+Elle utilise le MÊME fichier style.css que home.html
+car les deux pages partagent le même design.
+=====================================================================
+-->
+
+<!--
+---------------------------------------------------------------------
+<!DOCTYPE html> est toujours obligatoire en première ligne.
+Elle indique au navigateur que c'est une page HTML5.
+---------------------------------------------------------------------
+-->
+<!doctype html>
+
+<!--
+---------------------------------------------------------------------
+lang="en" indique que la langue de la page est l'anglais.
+C'est utile pour les lecteurs d'écran et les moteurs de recherche.
+---------------------------------------------------------------------
+-->
+<html lang="en">
+  <head>
+    <!--
+    UTF-8 permet d'afficher tous les caractères spéciaux
+    comme les accents é, à, ç, ù...
+    Sans ça, ces caractères s'affichent en symboles bizarres.
+    -->
+    <meta charset="UTF-8" />
+
+    <!--
+    viewport permet à la page de s'adapter à la taille de l'écran.
+    Très utile pour que le site soit lisible sur téléphone aussi.
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+    Le <title> est le texte visible dans l'onglet du navigateur.
+    On met "Mango Store - About" pour distinguer cet onglet
+    de l'onglet home.html qui affiche "Mango Store - Home".
+    -->
+    <title>Mango Store - About</title>
+
+    <!--
+    On relie cette page au MÊME fichier CSS que home.html.
+    Les deux pages auront donc exactement le même design.
+    C'est l'avantage d'un fichier CSS séparé : on l'écrit une fois,
+    et on l'utilise sur toutes les pages du site.
+    -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!--
+    Le <h1> est le titre principal de la page.
+    On met le même titre sur les deux pages pour garder
+    une cohérence visuelle (même identité du site).
+    -->
+    <h1>🛍️ Mango Store</h1>
+
+    <!--
+    -------------------------------------------------------------------
+    QU'EST-CE QUE <nav> ?
+    C'est la barre de navigation du site.
+    Elle est IDENTIQUE sur les deux pages (home et about).
+    Cela permet à l'utilisateur de naviguer entre les pages
+    depuis n'importe où sur le site.
+
+    Les liens <a> permettent de changer de page :
+      href="home.html"  → va vers la page d'accueil
+      href="about.html" → va vers cette page (about)
+    -------------------------------------------------------------------
+    -->
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <!--
+    -------------------------------------------------------------------
+    QU'EST-CE QUE <div> ?
+    <div> est une boîte invisible qui sert à REGROUPER des éléments.
+    Elle n'a pas de style par défaut.
+    id="about-content" lui donne un identifiant unique
+    pour pouvoir le cibler avec CSS si on veut lui ajouter un style.
+    -------------------------------------------------------------------
+    -->
+    <div id="about-content">
+      <!--
+      <h2> est un titre de niveau 2, moins important que <h1>.
+      On l'utilise pour les sous-titres à l'intérieur de la page.
+      Hiérarchie des titres : h1 > h2 > h3 > h4 > h5 > h6
+      -->
+      <h2>About this website</h2>
+
+      <!--
+      <p> est une balise de paragraphe.
+      Elle affiche un bloc de texte avec un espace avant et après.
+      -->
+      <p>
+        This website is designed for a clothing store manager. It allows the
+        manager to add clothing items and view the full list of clothes in the
+        store.
+      </p>
+
+      <h2>Features</h2>
+
+      <!--
+      -------------------------------------------------------------------
+      QU'EST-CE QUE <ul> ET <li> ?
+      <ul> = "unordered list" = liste NON numérotée (avec des puces •)
+      <li> = "list item" = un élément de la liste
+
+      Il existe aussi <ol> = "ordered list" = liste NUMÉROTÉE (1, 2, 3...)
+      Chaque élément s'écrit entre <li> et </li>
+      -------------------------------------------------------------------
+      -->
+      <ul>
+        <li>Select the type of clothing from a list</li>
+        <li>Enter a description for each item</li>
+        <li>Choose the color using a color picker</li>
+        <li>Enter the price of the item</li>
+        <li>Enter a discount percentage</li>
+        <li>Provide an image URL to display the item</li>
+        <li>Delete items from the table</li>
+        <li>Data is saved automatically (Local Storage)</li>
+      </ul>
+
+      <h2>Developer</h2>
+
+      <!--
+      <p> contient ici du texte ET une balise <strong>.
+      QU'EST-CE QUE <strong> ?
+      <strong> met le texte en GRAS.
+      Il indique que ce texte est important.
+      Ici on l'utilise pour mettre le nom du développeur en valeur.
+      -->
+      <p>Developed by : <strong>Sabrina Hania</strong></p>
+    </div>
+
+    <!--
+    Il n'y a PAS de <script src="script.js"> ici !
+    Pourquoi ? Parce que le JavaScript (les fonctions addClothes,
+    renderClothes, etc.) n'est utile QUE sur la page home.html.
+    La page about.html n'a pas de formulaire ni de tableau,
+    donc elle n'a pas besoin de JavaScript.
+    -->
+  </body>
+</html>

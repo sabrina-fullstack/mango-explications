@@ -1,0 +1,314 @@
+/*
+=====================================================================
+QU'EST-CE QUE LE CSS ?
+CSS signifie "Cascading Style Sheets" (Feuilles de Style en Cascade).
+C'est le langage qui s'occupe du DESIGN de la page HTML.
+HTML = la structure (les murs de la maison)
+CSS  = la décoration (la peinture, les meubles)
+
+Un commentaire en CSS s'écrit entre /* et */
+/* On ne peut pas utiliser // comme en JavaScript.
+
+La syntaxe d'une règle CSS est :
+    selecteur { */
+        /* propriété: valeur;
+    }
+
+Le "sélecteur" choisit quel élément HTML on veut styliser.
+La "propriété" est ce qu'on veut changer (couleur, taille...)
+La "valeur" est la nouvelle apparence qu'on donne.
+=====================================================================
+*/ 
+
+
+/*
+---------------------------------------------------------------------
+QU'EST-CE QUE LE SELECTEUR "body" ?
+Il cible la balise <body> qui contient toute la page visible.
+Tout ce qu'on met ici s'applique à TOUTE la page par défaut.
+---------------------------------------------------------------------
+*/
+body {
+
+    /*
+    font-family : choisit la police d'écriture.
+    Arial est une police simple et lisible.
+    "sans-serif" est une police de secours si Arial n'est pas disponible.
+    */
+    font-family: Arial, sans-serif;
+
+    /*
+    background-color : change la couleur de fond de la page.
+    On peut écrire une couleur de plusieurs façons :
+      - un nom anglais : "red", "blue", "white"
+      - un code hexadécimal : #fdf6ee (commence par #, 6 chiffres/lettres)
+    #fdf6ee est un beige très clair.
+    */
+    background-color: #fdf6ee;
+
+    /*
+    color : change la couleur du TEXTE.
+    #4a2c2a est un marron foncé.
+    */
+    color: #4a2c2a;
+
+    /*
+    text-align : aligne le texte.
+    "center" = centré, "left" = à gauche, "right" = à droite
+    */
+    text-align: center;
+}
+
+
+/*
+---------------------------------------------------------------------
+QU'EST-CE QUE LE SELECTEUR "h1" ?
+Il cible toutes les balises <h1> de la page (le titre principal).
+---------------------------------------------------------------------
+*/
+h1 {
+    color: #4a2c2a;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "nav" : cible la balise <nav> (la navigation)
+---------------------------------------------------------------------
+*/
+nav {
+    background-color: #4a2c2a;
+
+    /*
+    padding : ajoute de l'espace à l'INTERIEUR de l'élément.
+    Entre le bord et le contenu.
+    padding: 10px = 10 pixels d'espace sur les 4 côtés.
+    */
+    padding: 10px;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "nav a" : cible les balises <a> qui sont DANS <nav>
+C'est un sélecteur "descendant" : on met un espace entre les deux.
+---------------------------------------------------------------------
+*/
+nav a {
+    color: white;
+
+    /*
+    text-decoration : retire le soulignement des liens.
+    Par défaut les liens <a> sont soulignés.
+    "none" = pas de décoration.
+    */
+    text-decoration: none;
+
+    /*
+    margin : ajoute de l'espace à l'EXTERIEUR de l'élément.
+    margin: 0 15px = 0 en haut/bas, 15 pixels à gauche et à droite.
+    Cela éloigne les liens l'un de l'autre.
+    */
+    margin: 0 15px;
+
+    font-size: 1rem; /* 1rem = taille normale du texte */
+}
+
+
+/*
+---------------------------------------------------------------------
+QU'EST-CE QUE :hover ?
+C'est un état spécial qui s'active quand la souris passe sur l'élément.
+"nav a:hover" = quand la souris est SUR un lien dans la navigation.
+---------------------------------------------------------------------
+*/
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "form" : cible la balise <form> (le formulaire)
+---------------------------------------------------------------------
+*/
+form {
+
+    /*
+    display: inline-block permet au formulaire d'avoir une largeur
+    fixe tout en restant centré sur la page grâce au text-align:center du body.
+    */
+    display: inline-block;
+
+    /*
+    text-align: left remet le texte à gauche À L'INTÉRIEUR du formulaire
+    (car le body avait mis tout en centré).
+    */
+    text-align: left;
+
+    background-color: white;
+
+    /*
+    border : ajoute une bordure autour de l'élément.
+    "1px" = épaisseur de 1 pixel
+    "solid" = trait plein (pas pointillé)
+    "#ccc" = gris clair
+    */
+    border: 1px solid #ccc;
+
+    /*
+    border-radius : arrondit les coins de l'élément.
+    8px = légèrement arrondi.
+    */
+    border-radius: 8px;
+
+    padding: 20px;
+
+    /*
+    margin: 20px auto : 20px en haut/bas, "auto" à gauche et à droite.
+    "auto" centre automatiquement l'élément horizontalement.
+    */
+    margin: 20px auto;
+
+    /*
+    width : définit la largeur de l'élément.
+    400px = 400 pixels de large.
+    */
+    width: 400px;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "label" : cible toutes les balises <label>
+---------------------------------------------------------------------
+*/
+label {
+
+    /*
+    display: block force l'élément à prendre toute la largeur
+    et à aller à la ligne (comme un paragraphe).
+    Par défaut, label est "inline" (reste sur la même ligne).
+    */
+    display: block;
+
+    margin-top: 10px;   /* espace au-dessus du label */
+    margin-bottom: 4px; /* petit espace entre le label et le champ */
+    font-weight: bold;  /* texte en GRAS */
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "input, select" : cible à la fois les <input> ET les <select>
+On peut cibler plusieurs éléments en les séparant par une virgule.
+---------------------------------------------------------------------
+*/
+input, select {
+    width: 100%;   /* prend toute la largeur du formulaire */
+    padding: 8px;
+    margin-top: 4px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "button" : cible toutes les balises <button>
+---------------------------------------------------------------------
+*/
+button {
+    margin-top: 15px;
+    padding: 10px 20px; /* 10px haut/bas, 20px gauche/droite */
+    background-color: #4a2c2a;
+    color: white;
+
+    /*
+    border: none enlève la bordure par défaut des boutons.
+    */
+    border: none;
+
+    border-radius: 4px;
+
+    /*
+    cursor: pointer change le curseur de la souris en "main pointante"
+    quand on passe sur le bouton. C'est un signe cliquable.
+    */
+    cursor: pointer;
+
+    font-size: 1rem;
+    width: 100%;
+}
+
+button:hover {
+    background-color: #7b4f3a; /* couleur plus claire au survol */
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "table" : cible la balise <table>
+---------------------------------------------------------------------
+*/
+table {
+    margin: 20px auto; /* centré horizontalement */
+    border-collapse: collapse; /* fusionne les bordures des cellules */
+    width: 90%; /* prend 90% de la largeur de la page */
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "th" : cible les cellules d'en-tête <th>
+---------------------------------------------------------------------
+*/
+th {
+    background-color: #4a2c2a;
+    color: white;
+    padding: 10px;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "td" : cible les cellules normales <td>
+---------------------------------------------------------------------
+*/
+td {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "td button" : cible les boutons qui sont DANS une cellule <td>
+C'est le bouton "Delete" dans le tableau.
+On lui donne un style différent du bouton "Add".
+---------------------------------------------------------------------
+*/
+td button {
+    background-color: red;
+    width: auto;   /* largeur automatique (pas 100% comme le bouton Add) */
+    padding: 5px 10px;
+    margin-top: 0; /* pas de marge en haut ici */
+}
+
+td button:hover {
+    background-color: darkred;
+}
+
+
+/*
+---------------------------------------------------------------------
+SELECTEUR "#stats" : cible l'élément qui a l'id="stats"
+Le # veut dire "id". C'est un identifiant unique dans la page.
+(le . veut dire "class", mais on ne l'utilise pas ici)
+---------------------------------------------------------------------
+*/
+#stats {
+    font-size: 1rem;
+    margin: 10px;
+}

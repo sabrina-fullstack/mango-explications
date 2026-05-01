@@ -1,0 +1,255 @@
+<!--
+=====================================================================
+QU'EST-CE QUE LE HTML ?
+HTML est un langage qui permet de créer des pages web.
+On utilise des "balises" pour structurer le contenu.
+Une balise s'écrit entre < et > comme ceci : <p>
+La plupart des balises ont une ouverture ET une fermeture :
+  <p>Bonjour</p>
+  ↑ ouverture    ↑ fermeture (avec un slash /)
+=====================================================================
+-->
+
+<!--
+---------------------------------------------------------------------
+QU'EST-CE QUE <!DOCTYPE html> ?
+C'est la toute première ligne d'une page HTML.
+Elle dit au navigateur : "ce fichier est une page HTML5 moderne".
+Elle est obligatoire et se met toujours en premier.
+---------------------------------------------------------------------
+-->
+<!doctype html>
+
+<!--
+---------------------------------------------------------------------
+QU'EST-CE QUE <html> ?
+C'est la balise racine : elle contient TOUTE la page.
+lang="en" indique que la langue de la page est l'anglais.
+---------------------------------------------------------------------
+-->
+<html lang="en">
+  <!--
+  -------------------------------------------------------------------
+  QU'EST-CE QUE <head> ?
+  Le <head> contient des informations sur la page,
+  mais ces informations ne s'affichent PAS sur la page.
+  C'est comme les coulisses d'un spectacle.
+  -------------------------------------------------------------------
+  -->
+  <head>
+    <!--
+    QU'EST-CE QUE <meta charset> ?
+    Cela dit au navigateur d'utiliser l'encodage UTF-8.
+    Grâce à ça, les accents (é, à, ç) s'affichent correctement.
+    -->
+    <meta charset="UTF-8" />
+
+    <!--
+    QU'EST-CE QUE <meta name="viewport"> ?
+    Cela rend la page "responsive" : elle s'adapte
+    à toutes les tailles d'écran (téléphone, tablette, PC).
+    -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!--
+    QU'EST-CE QUE <title> ?
+    C'est le texte qui apparaît dans l'onglet du navigateur.
+    Il n'est pas visible sur la page elle-même.
+    -->
+    <title>Mango Store - Home</title>
+
+    <!--
+    QU'EST-CE QUE <link> ?
+    Cette balise relie notre page HTML à un fichier CSS externe.
+    rel="stylesheet" dit que c'est un fichier de style.
+    href="style.css" indique le nom du fichier CSS à utiliser.
+    -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <!--
+  -------------------------------------------------------------------
+  QU'EST-CE QUE <body> ?
+  Le <body> contient tout ce qui est VISIBLE sur la page.
+  Tout ce que l'utilisateur voit est écrit ici.
+  -------------------------------------------------------------------
+  -->
+  <body>
+    <!--
+    QU'EST-CE QUE <h1> ?
+    C'est le titre principal de la page.
+    Il existe h1, h2, h3... jusqu'à h6.
+    h1 est le plus grand et le plus important.
+    🛍️ est un emoji qu'on peut écrire directement en HTML.
+    -->
+    <h1>🛍️ Mango Store</h1>
+
+    <!--
+    QU'EST-CE QUE <nav> ?
+    C'est une balise qui représente la navigation du site.
+    Elle contient les liens pour aller d'une page à l'autre.
+    -->
+    <nav>
+      <!--
+      QU'EST-CE QUE <a> ?
+      <a> crée un lien cliquable (un hyperlien).
+      href="..." indique vers quelle page le lien mène.
+      Le texte entre <a> et </a> est ce que l'utilisateur voit.
+      -->
+      <a href="home.html">Home</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <!--
+    -------------------------------------------------------------------
+    QU'EST-CE QUE <form> ?
+    Un formulaire permet à l'utilisateur d'entrer des informations.
+    id="myForm" donne un identifiant unique à ce formulaire.
+    On utilise cet id en JavaScript pour vider le formulaire avec .reset()
+    -------------------------------------------------------------------
+    -->
+    <form id="myForm">
+      <!--
+      QU'EST-CE QUE <label> ?
+      C'est le texte qui décrit un champ de formulaire.
+      for="type" relie ce label au champ qui a id="type".
+      Quand on clique sur le label, le champ correspondant
+      reçoit le focus automatiquement.
+      -->
+      <label for="type">Type of clothes :</label>
+
+      <!--
+      QU'EST-CE QUE <select> ?
+      C'est une liste déroulante qui propose des choix prédéfinis.
+      id="type" permet à JavaScript de récupérer la valeur choisie.
+      -->
+      <select id="type" name="type">
+        <!--
+        QU'EST-CE QUE <option> ?
+        Chaque <option> est un choix dans la liste déroulante.
+        value="" avec une valeur vide sert à la validation :
+        si l'utilisateur ne choisit rien, value reste ""
+        et notre validation JavaScript peut le détecter.
+        -->
+        <option value="">-- Select a type --</option>
+        <option value="Shirt">Shirt</option>
+        <option value="Pants">Pants</option>
+        <option value="Dress">Dress</option>
+        <option value="Skirt">Skirt</option>
+        <option value="Hat">Hat</option>
+        <option value="Coat">Coat</option>
+      </select>
+
+      <label for="description">Description :</label>
+
+      <!--
+      QU'EST-CE QUE <input type="text"> ?
+      C'est un champ où l'utilisateur peut taper du texte librement.
+      id="description" permet à JavaScript de récupérer ce texte.
+      -->
+      <input type="text" id="description" name="description" />
+
+      <label for="colors">Color :</label>
+
+      <!--
+      QU'EST-CE QUE <input type="color"> ?
+      C'est un champ spécial qui ouvre une palette de couleurs.
+      L'utilisateur choisit une couleur et la valeur retournée
+      est un code hexadécimal comme #FF0000 (rouge).
+      value="#000000" définit la couleur par défaut (noir).
+      -->
+      <input type="color" id="colors" name="colors" value="#000000" />
+
+      <label for="price">Price ($) :</label>
+
+      <!--
+      QU'EST-CE QUE <input type="number"> ?
+      C'est un champ qui n'accepte que des chiffres.
+      Le navigateur empêche d'écrire des lettres dedans.
+      -->
+      <input type="number" id="price" name="price" />
+
+      <label for="discount">Discount (%) :</label>
+      <input type="number" id="discount" name="discount" />
+
+      <label for="poster">Image URL :</label>
+
+      <!--
+      QU'EST-CE QUE <input type="url"> ?
+      C'est un champ prévu pour recevoir une adresse web (URL).
+      placeholder="https://..." affiche un texte gris indicatif
+      à l'intérieur du champ quand il est vide.
+      Ce texte disparaît dès que l'utilisateur commence à taper.
+      -->
+      <input type="url" id="poster" name="poster" placeholder="https://..." />
+
+      <!--
+      QU'EST-CE QUE <button> ?
+      C'est un bouton cliquable.
+      type="button" empêche le formulaire de se soumettre tout seul.
+      onclick="addClothes()" appelle la fonction JavaScript
+      addClothes() quand on clique sur ce bouton.
+      -->
+      <button type="button" onclick="addClothes()">Add Clothing</button>
+    </form>
+
+    <!--
+    -------------------------------------------------------------------
+    QU'EST-CE QUE <table> ?
+    Un tableau HTML permet d'afficher des données en lignes et colonnes.
+    Il est composé de plusieurs balises :
+      <thead> = l'en-tête du tableau (les titres des colonnes)
+      <tbody> = le corps du tableau (les données)
+      <tr>    = une ligne (table row)
+      <th>    = une cellule d'en-tête (table header) - texte en gras
+      <td>    = une cellule normale (table data)
+    -------------------------------------------------------------------
+    -->
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Color</th>
+          <th>Price</th>
+          <th>Discount</th>
+          <th>Image</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+
+      <!--
+      Le <tbody> est vide ici car JavaScript va le remplir
+      dynamiquement avec la fonction renderClothes().
+      -->
+      <tbody></tbody>
+    </table>
+
+    <!--
+    -------------------------------------------------------------------
+    QU'EST-CE QUE <div> ?
+    <div> est une boîte générique pour regrouper des éléments.
+    id="stats" permet de cibler cette zone avec CSS ou JavaScript.
+
+    QU'EST-CE QUE <span> ?
+    <span> est une petite zone en ligne (inline).
+    Ici on lui donne un id pour que JavaScript puisse
+    modifier son contenu avec .textContent
+    -------------------------------------------------------------------
+    -->
+    <div id="stats">
+      <p>Number of items : <span id="count">0</span></p>
+      <p>Average price : <span id="average">0.00</span> $</p>
+    </div>
+
+    <!--
+    QU'EST-CE QUE <script src="..."> ?
+    Cette balise relie notre page HTML à un fichier JavaScript.
+    Elle se met à la FIN du body pour que la page se charge
+    d'abord, et que le JavaScript s'exécute ensuite.
+    Si on la met dans <head>, JavaScript ne trouve pas encore
+    les éléments HTML et ça génère des erreurs.
+    -->
+    <script src="script.js"></script>
+  </body>
+</html>
